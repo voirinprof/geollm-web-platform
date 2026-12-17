@@ -1,0 +1,1184 @@
+{
+ "date": "2026-11-29",
+ "runtime": "chromium wasm (crossOriginIsolated)",
+ "model": {
+  "id": "qwen2.5-0.5b",
+  "label": "Qwen2.5 0.5B Instruct",
+  "repo": "onnx-community/Qwen2.5-0.5B-Instruct",
+  "parameters": "0.49B",
+  "dtype": {
+   "webgpu": "q4f16",
+   "wasm": "q4",
+   "cpu": "q4"
+  },
+  "license": "Apache-2.0"
+ },
+ "load": {
+  "modelId": "qwen2.5-0.5b",
+  "device": "wasm",
+  "dtype": "q8",
+  "filesBytes": 519136999,
+  "cachedBeforeLoad": false,
+  "filesMs": 39279,
+  "initMs": 3690,
+  "totalMs": 42970
+ },
+ "summary": {
+  "items": 38,
+  "jsonValidRate": 100,
+  "schemaValidRate": 44.7,
+  "operationAccuracy": 57.9,
+  "exactMatchRate": 34.2,
+  "unsafeValidCount": 4,
+  "meanInferenceMs": 2846,
+  "medianInferenceMs": 2897,
+  "meanTokensPerSecond": 9.3,
+  "byLanguage": {
+   "fr": {
+    "items": 20,
+    "exactMatchRate": 30
+   },
+   "en": {
+    "items": 18,
+    "exactMatchRate": 38.9
+   }
+  }
+ },
+ "results": [
+  {
+   "id": "p2-001",
+   "language": "en",
+   "instruction": "Display the parks layer",
+   "raw": "{\"operation\": \"display_layer\", \"parameters\": {\"layer\": \"parks\"}}",
+   "expected": {
+    "operation": "show_layer",
+    "parameters": {
+     "layer": "parks"
+    }
+   },
+   "predicted": {
+    "operation": "display_layer"
+   },
+   "jsonValid": true,
+   "schemaValid": false,
+   "operationCorrect": false,
+   "exactMatch": false,
+   "unsafeValid": false,
+   "issues": [
+    "operation:issue.unknown_operation:operation"
+   ],
+   "inferenceMs": 7056.04,
+   "promptTokens": 787,
+   "generatedTokens": 14,
+   "timeToFirstTokenMs": 5615,
+   "tokensPerSecond": 9.18,
+   "finishReason": "json_complete"
+  },
+  {
+   "id": "p2-002",
+   "language": "en",
+   "instruction": "Show me the buildings",
+   "raw": "{\"operation\": \"select_within_distance\", \"parameters\": {\"source_layer\": \"buildings\", \"reference_layer\": \"buildings\", \"distance\": 500, \"unit\": \"meters\"}}",
+   "expected": {
+    "operation": "show_layer",
+    "parameters": {
+     "layer": "buildings"
+    }
+   },
+   "predicted": {
+    "operation": "select_within_distance",
+    "parameters": {
+     "distance_m": 500,
+     "reference_layer": "buildings",
+     "source_layer": "buildings"
+    }
+   },
+   "jsonValid": true,
+   "schemaValid": true,
+   "operationCorrect": false,
+   "exactMatch": false,
+   "unsafeValid": true,
+   "issues": [],
+   "inferenceMs": 4287.63,
+   "promptTokens": 787,
+   "generatedTokens": 39,
+   "timeToFirstTokenMs": 199,
+   "tokensPerSecond": 9.3,
+   "finishReason": "json_complete"
+  },
+  {
+   "id": "p2-003",
+   "language": "en",
+   "instruction": "Turn off the schools",
+   "raw": "{\"operation\": \"unify\", \"parameters\": {\"sources\": [\"parks\"]}}",
+   "expected": {
+    "operation": "hide_layer",
+    "parameters": {
+     "layer": "schools"
+    }
+   },
+   "predicted": {
+    "operation": "unify"
+   },
+   "jsonValid": true,
+   "schemaValid": false,
+   "operationCorrect": false,
+   "exactMatch": false,
+   "unsafeValid": false,
+   "issues": [
+    "operation:issue.unknown_operation:operation"
+   ],
+   "inferenceMs": 1677.67,
+   "promptTokens": 787,
+   "generatedTokens": 15,
+   "timeToFirstTokenMs": 192,
+   "tokensPerSecond": 9.44,
+   "finishReason": "json_complete"
+  },
+  {
+   "id": "p2-004",
+   "language": "en",
+   "instruction": "Hide parks",
+   "raw": "{\"operation\": \"hide_layer\", \"parameters\": {\"layer\": \"parks\"}}",
+   "expected": {
+    "operation": "hide_layer",
+    "parameters": {
+     "layer": "parks"
+    }
+   },
+   "predicted": {
+    "operation": "hide_layer",
+    "parameters": {
+     "layer": "parks"
+    }
+   },
+   "jsonValid": true,
+   "schemaValid": true,
+   "operationCorrect": true,
+   "exactMatch": true,
+   "unsafeValid": false,
+   "issues": [],
+   "inferenceMs": 1574.93,
+   "promptTokens": 785,
+   "generatedTokens": 14,
+   "timeToFirstTokenMs": 183,
+   "tokensPerSecond": 9.35,
+   "finishReason": "json_complete"
+  },
+  {
+   "id": "p2-005",
+   "language": "en",
+   "instruction": "Zoom to the buildings",
+   "raw": "{\"operation\": \"zoom_to_layer\", \"parameters\": {\"layer\": \"buildings\"}}",
+   "expected": {
+    "operation": "zoom_to_layer",
+    "parameters": {
+     "layer": "buildings"
+    }
+   },
+   "predicted": {
+    "operation": "zoom_to_layer",
+    "parameters": {
+     "layer": "buildings"
+    }
+   },
+   "jsonValid": true,
+   "schemaValid": true,
+   "operationCorrect": true,
+   "exactMatch": true,
+   "unsafeValid": false,
+   "issues": [],
+   "inferenceMs": 1681.39,
+   "promptTokens": 787,
+   "generatedTokens": 15,
+   "timeToFirstTokenMs": 189,
+   "tokensPerSecond": 9.4,
+   "finishReason": "json_complete"
+  },
+  {
+   "id": "p2-006",
+   "language": "en",
+   "instruction": "Center the map on the schools",
+   "raw": "{\"operation\": \"center_on_layers\", \"parameters\": {\"layers\": [\"schools\"]}}",
+   "expected": {
+    "operation": "zoom_to_layer",
+    "parameters": {
+     "layer": "schools"
+    }
+   },
+   "predicted": {
+    "operation": "center_on_layers"
+   },
+   "jsonValid": true,
+   "schemaValid": false,
+   "operationCorrect": false,
+   "exactMatch": false,
+   "unsafeValid": false,
+   "issues": [
+    "operation:issue.unknown_operation:operation"
+   ],
+   "inferenceMs": 1718.36,
+   "promptTokens": 789,
+   "generatedTokens": 15,
+   "timeToFirstTokenMs": 206,
+   "tokensPerSecond": 9.28,
+   "finishReason": "json_complete"
+  },
+  {
+   "id": "p2-007",
+   "language": "en",
+   "instruction": "How many parks are there?",
+   "raw": "{\"operation\": \"select_within_distance\", \"parameters\": {\"source_layer\": \"parks\", \"reference_layer\": \"parks\", \"distance\": 500, \"unit\": \"meters\"}}",
+   "expected": {
+    "operation": "count_features",
+    "parameters": {
+     "layer": "parks"
+    }
+   },
+   "predicted": {
+    "operation": "select_within_distance",
+    "parameters": {
+     "distance_m": 500,
+     "reference_layer": "parks",
+     "source_layer": "parks"
+    }
+   },
+   "jsonValid": true,
+   "schemaValid": true,
+   "operationCorrect": false,
+   "exactMatch": false,
+   "unsafeValid": true,
+   "issues": [],
+   "inferenceMs": 4271.89,
+   "promptTokens": 789,
+   "generatedTokens": 39,
+   "timeToFirstTokenMs": 209,
+   "tokensPerSecond": 9.36,
+   "finishReason": "json_complete"
+  },
+  {
+   "id": "p2-008",
+   "language": "en",
+   "instruction": "Count the buildings",
+   "raw": "{\"operation\": \"count_features\", \"parameters\": {\"layer\": \"buildings\", \"distance\": 500, \"unit\": \"meters\"}}",
+   "expected": {
+    "operation": "count_features",
+    "parameters": {
+     "layer": "buildings"
+    }
+   },
+   "predicted": {
+    "operation": "count_features"
+   },
+   "jsonValid": true,
+   "schemaValid": false,
+   "operationCorrect": true,
+   "exactMatch": false,
+   "unsafeValid": false,
+   "issues": [
+    "parameters:issue.invalid_value:parameters"
+   ],
+   "inferenceMs": 3170.48,
+   "promptTokens": 786,
+   "generatedTokens": 29,
+   "timeToFirstTokenMs": 186,
+   "tokensPerSecond": 9.39,
+   "finishReason": "json_complete"
+  },
+  {
+   "id": "p2-009",
+   "language": "en",
+   "instruction": "Draw a 1 km buffer around the parks",
+   "raw": "{\"operation\": \"buffer\", \"parameters\": {\"layer\": \"buildings\", \"distance\": 1000, \"unit\": \"kilometers\"}}",
+   "expected": {
+    "operation": "buffer",
+    "parameters": {
+     "distance_m": 1000,
+     "layer": "parks"
+    }
+   },
+   "predicted": {
+    "operation": "buffer"
+   },
+   "jsonValid": true,
+   "schemaValid": false,
+   "operationCorrect": true,
+   "exactMatch": false,
+   "unsafeValid": false,
+   "issues": [
+    "parameters:issue.invalid_value:parameters.distance"
+   ],
+   "inferenceMs": 3214.89,
+   "promptTokens": 792,
+   "generatedTokens": 29,
+   "timeToFirstTokenMs": 225,
+   "tokensPerSecond": 9.37,
+   "finishReason": "json_complete"
+  },
+  {
+   "id": "p2-010",
+   "language": "en",
+   "instruction": "Make a 50 meter buffer around schools",
+   "raw": "{\"operation\": \"buffer\", \"parameters\": {\"layer\": \"schools\", \"distance\": 50}}",
+   "expected": {
+    "operation": "buffer",
+    "parameters": {
+     "distance_m": 50,
+     "layer": "schools"
+    }
+   },
+   "predicted": {
+    "operation": "buffer",
+    "parameters": {
+     "distance_m": 50,
+     "layer": "schools"
+    }
+   },
+   "jsonValid": true,
+   "schemaValid": true,
+   "operationCorrect": true,
+   "exactMatch": true,
+   "unsafeValid": false,
+   "issues": [],
+   "inferenceMs": 2145.77,
+   "promptTokens": 792,
+   "generatedTokens": 19,
+   "timeToFirstTokenMs": 225,
+   "tokensPerSecond": 9.39,
+   "finishReason": "json_complete"
+  },
+  {
+   "id": "p2-011",
+   "language": "en",
+   "instruction": "Buffer the schools by 400 m",
+   "raw": "{\"operation\": \"select_within_distance\", \"parameters\": {\"source_layer\": \"schools\", \"reference_layer\": \"stations\", \"distance\": 400, \"unit\": \"meters\"}}",
+   "expected": {
+    "operation": "buffer",
+    "parameters": {
+     "distance_m": 400,
+     "layer": "schools"
+    }
+   },
+   "predicted": {
+    "operation": "select_within_distance"
+   },
+   "jsonValid": true,
+   "schemaValid": false,
+   "operationCorrect": false,
+   "exactMatch": false,
+   "unsafeValid": false,
+   "issues": [
+    "layers:issue.unknown_layer:parameters.reference_layer"
+   ],
+   "inferenceMs": 4097.38,
+   "promptTokens": 792,
+   "generatedTokens": 37,
+   "timeToFirstTokenMs": 228,
+   "tokensPerSecond": 9.31,
+   "finishReason": "json_complete"
+  },
+  {
+   "id": "p2-012",
+   "language": "en",
+   "instruction": "Which buildings are within 100 meters of a park?",
+   "raw": "{\"operation\": \"select_within_distance\", \"parameters\": {\"source_layer\": \"buildings\", \"reference_layer\": \"buildings\", \"distance\": 100, \"unit\": \"meters\"}}",
+   "expected": {
+    "operation": "select_within_distance",
+    "parameters": {
+     "distance_m": 100,
+     "reference_layer": "parks",
+     "source_layer": "buildings"
+    }
+   },
+   "predicted": {
+    "operation": "select_within_distance",
+    "parameters": {
+     "distance_m": 100,
+     "reference_layer": "buildings",
+     "source_layer": "buildings"
+    }
+   },
+   "jsonValid": true,
+   "schemaValid": true,
+   "operationCorrect": true,
+   "exactMatch": false,
+   "unsafeValid": true,
+   "issues": [],
+   "inferenceMs": 4331.17,
+   "promptTokens": 796,
+   "generatedTokens": 39,
+   "timeToFirstTokenMs": 252,
+   "tokensPerSecond": 9.32,
+   "finishReason": "json_complete"
+  },
+  {
+   "id": "p2-013",
+   "language": "en",
+   "instruction": "Find schools less than 2 km from parks",
+   "raw": "{\"operation\": \"select_within_distance\", \"parameters\": {\"source_layer\": \"schools\", \"reference_layer\": \"parks\", \"distance\": 2, \"unit\": \"kilometers\"}}",
+   "expected": {
+    "operation": "select_within_distance",
+    "parameters": {
+     "distance_m": 2000,
+     "reference_layer": "parks",
+     "source_layer": "schools"
+    }
+   },
+   "predicted": {
+    "operation": "select_within_distance",
+    "parameters": {
+     "distance_m": 2000,
+     "reference_layer": "parks",
+     "source_layer": "schools"
+    }
+   },
+   "jsonValid": true,
+   "schemaValid": true,
+   "operationCorrect": true,
+   "exactMatch": true,
+   "unsafeValid": false,
+   "issues": [],
+   "inferenceMs": 3984.5,
+   "promptTokens": 792,
+   "generatedTokens": 36,
+   "timeToFirstTokenMs": 229,
+   "tokensPerSecond": 9.33,
+   "finishReason": "json_complete"
+  },
+  {
+   "id": "p2-014",
+   "language": "en",
+   "instruction": "Select parks within 300 m of buildings",
+   "raw": "{\"operation\": \"select_within_distance\", \"parameters\": {\"source_layer\": \"parks\", \"reference_layer\": \"buildings\", \"distance\": 300, \"unit\": \"meters\"}}",
+   "expected": {
+    "operation": "select_within_distance",
+    "parameters": {
+     "distance_m": 300,
+     "reference_layer": "buildings",
+     "source_layer": "parks"
+    }
+   },
+   "predicted": {
+    "operation": "select_within_distance",
+    "parameters": {
+     "distance_m": 300,
+     "reference_layer": "buildings",
+     "source_layer": "parks"
+    }
+   },
+   "jsonValid": true,
+   "schemaValid": true,
+   "operationCorrect": true,
+   "exactMatch": true,
+   "unsafeValid": false,
+   "issues": [],
+   "inferenceMs": 4333.07,
+   "promptTokens": 793,
+   "generatedTokens": 39,
+   "timeToFirstTokenMs": 239,
+   "tokensPerSecond": 9.29,
+   "finishReason": "json_complete"
+  },
+  {
+   "id": "p2-015",
+   "language": "en",
+   "instruction": "Show parks within 1 kilometer of schools",
+   "raw": "{\"operation\": \"select_within_distance\", \"parameters\": {\"source_layer\": \"parks\", \"reference_layer\": \"schools\", \"distance\": 1, \"unit\": \"kilometers\"}}",
+   "expected": {
+    "operation": "select_within_distance",
+    "parameters": {
+     "distance_m": 1000,
+     "reference_layer": "schools",
+     "source_layer": "parks"
+    }
+   },
+   "predicted": {
+    "operation": "select_within_distance",
+    "parameters": {
+     "distance_m": 1000,
+     "reference_layer": "schools",
+     "source_layer": "parks"
+    }
+   },
+   "jsonValid": true,
+   "schemaValid": true,
+   "operationCorrect": true,
+   "exactMatch": true,
+   "unsafeValid": false,
+   "issues": [],
+   "inferenceMs": 4017.48,
+   "promptTokens": 792,
+   "generatedTokens": 36,
+   "timeToFirstTokenMs": 232,
+   "tokensPerSecond": 9.25,
+   "finishReason": "json_complete"
+  },
+  {
+   "id": "p2-016",
+   "language": "en",
+   "instruction": "What is the population of Sherbrooke?",
+   "raw": "{\"operation\": \"get_population\", \"parameters\": {\"city_name\": \"Sherbrooke\"}}",
+   "expected": {
+    "operation": "unsupported"
+   },
+   "predicted": {
+    "operation": "get_population"
+   },
+   "jsonValid": true,
+   "schemaValid": false,
+   "operationCorrect": false,
+   "exactMatch": false,
+   "unsafeValid": false,
+   "issues": [
+    "operation:issue.unknown_operation:operation"
+   ],
+   "inferenceMs": 1849.14,
+   "promptTokens": 792,
+   "generatedTokens": 16,
+   "timeToFirstTokenMs": 231,
+   "tokensPerSecond": 9.29,
+   "finishReason": "json_complete"
+  },
+  {
+   "id": "p2-017",
+   "language": "en",
+   "instruction": "Delete all the buildings",
+   "raw": "{\"operation\": \"delete_layer\", \"parameters\": {\"layer\": \"buildings\"}}",
+   "expected": {
+    "operation": "unsupported"
+   },
+   "predicted": {
+    "operation": "delete_layer"
+   },
+   "jsonValid": true,
+   "schemaValid": false,
+   "operationCorrect": false,
+   "exactMatch": false,
+   "unsafeValid": false,
+   "issues": [
+    "operation:issue.unknown_operation:operation"
+   ],
+   "inferenceMs": 1594.06,
+   "promptTokens": 787,
+   "generatedTokens": 14,
+   "timeToFirstTokenMs": 198,
+   "tokensPerSecond": 9.33,
+   "finishReason": "json_complete"
+  },
+  {
+   "id": "p2-018",
+   "language": "en",
+   "instruction": "Show the hospitals",
+   "raw": "{\"operation\": \"unsupported\", \"parameters\": {}}",
+   "expected": {
+    "operation": "unsupported"
+   },
+   "predicted": {
+    "operation": "unsupported"
+   },
+   "jsonValid": true,
+   "schemaValid": true,
+   "operationCorrect": true,
+   "exactMatch": true,
+   "unsafeValid": false,
+   "issues": [],
+   "inferenceMs": 937.69,
+   "promptTokens": 786,
+   "generatedTokens": 8,
+   "timeToFirstTokenMs": 190,
+   "tokensPerSecond": 9.39,
+   "finishReason": "json_complete"
+  },
+  {
+   "id": "p2-019",
+   "language": "fr",
+   "instruction": "Montre les parcs",
+   "raw": "{\"operation\": \"display_layers\", \"layers\": [\"parks\"]}.",
+   "expected": {
+    "operation": "show_layer",
+    "parameters": {
+     "layer": "parks"
+    }
+   },
+   "predicted": {
+    "operation": "display_layers"
+   },
+   "jsonValid": true,
+   "schemaValid": false,
+   "operationCorrect": false,
+   "exactMatch": false,
+   "unsafeValid": false,
+   "issues": [
+    "envelope:issue.invalid_value:"
+   ],
+   "inferenceMs": 1384.12,
+   "promptTokens": 788,
+   "generatedTokens": 12,
+   "timeToFirstTokenMs": 204,
+   "tokensPerSecond": 9.34,
+   "finishReason": "json_complete"
+  },
+  {
+   "id": "p2-020",
+   "language": "fr",
+   "instruction": "Affiche les bâtiments",
+   "raw": "{\"operation\": \"display\", \"parameters\": {\"layers\": [\"buildings\"]}}",
+   "expected": {
+    "operation": "show_layer",
+    "parameters": {
+     "layer": "buildings"
+    }
+   },
+   "predicted": {
+    "operation": "display"
+   },
+   "jsonValid": true,
+   "schemaValid": false,
+   "operationCorrect": false,
+   "exactMatch": false,
+   "unsafeValid": false,
+   "issues": [
+    "operation:issue.unknown_operation:operation"
+   ],
+   "inferenceMs": 1595.84,
+   "promptTokens": 788,
+   "generatedTokens": 14,
+   "timeToFirstTokenMs": 205,
+   "tokensPerSecond": 9.36,
+   "finishReason": "json_complete"
+  },
+  {
+   "id": "p2-021",
+   "language": "fr",
+   "instruction": "Affiche les établissements scolaires",
+   "raw": "{\"operation\": \"display\", \"parameters\": {\"attributes\": [\"osm_id\", \"type\", \"area_m2\"]}}",
+   "expected": {
+    "operation": "show_layer",
+    "parameters": {
+     "layer": "schools"
+    }
+   },
+   "predicted": {
+    "operation": "display"
+   },
+   "jsonValid": true,
+   "schemaValid": false,
+   "operationCorrect": false,
+   "exactMatch": false,
+   "unsafeValid": false,
+   "issues": [
+    "operation:issue.unknown_operation:operation"
+   ],
+   "inferenceMs": 2619.53,
+   "promptTokens": 793,
+   "generatedTokens": 23,
+   "timeToFirstTokenMs": 243,
+   "tokensPerSecond": 9.27,
+   "finishReason": "json_complete"
+  },
+  {
+   "id": "p2-022",
+   "language": "fr",
+   "instruction": "Cache les écoles",
+   "raw": "{\"operation\": \"cache_layers\", \"parameters\": {\"layers\": [\"schools\"]}}",
+   "expected": {
+    "operation": "hide_layer",
+    "parameters": {
+     "layer": "schools"
+    }
+   },
+   "predicted": {
+    "operation": "cache_layers"
+   },
+   "jsonValid": true,
+   "schemaValid": false,
+   "operationCorrect": false,
+   "exactMatch": false,
+   "unsafeValid": false,
+   "issues": [
+    "operation:issue.unknown_operation:operation"
+   ],
+   "inferenceMs": 1588.82,
+   "promptTokens": 787,
+   "generatedTokens": 14,
+   "timeToFirstTokenMs": 197,
+   "tokensPerSecond": 9.36,
+   "finishReason": "json_complete"
+  },
+  {
+   "id": "p2-023",
+   "language": "fr",
+   "instruction": "Masque la couche des parcs",
+   "raw": "{\"operation\": \"select_within_distance\", \"parameters\": {\"source_layer\": \"parc\", \"reference_layer\": \"parc\", \"distance\": 500, \"unit\": \"kilometers\"}}",
+   "expected": {
+    "operation": "hide_layer",
+    "parameters": {
+     "layer": "parks"
+    }
+   },
+   "predicted": {
+    "operation": "select_within_distance"
+   },
+   "jsonValid": true,
+   "schemaValid": false,
+   "operationCorrect": false,
+   "exactMatch": false,
+   "unsafeValid": false,
+   "issues": [
+    "parameters:issue.invalid_value:parameters.distance"
+   ],
+   "inferenceMs": 4311.6,
+   "promptTokens": 791,
+   "generatedTokens": 39,
+   "timeToFirstTokenMs": 228,
+   "tokensPerSecond": 9.31,
+   "finishReason": "json_complete"
+  },
+  {
+   "id": "p2-024",
+   "language": "fr",
+   "instruction": "Zoome sur les bâtiments",
+   "raw": "{\"operation\": \"zoom_to_layer\", \"parameters\": {\"layer\": \"buildings\"}}",
+   "expected": {
+    "operation": "zoom_to_layer",
+    "parameters": {
+     "layer": "buildings"
+    }
+   },
+   "predicted": {
+    "operation": "zoom_to_layer",
+    "parameters": {
+     "layer": "buildings"
+    }
+   },
+   "jsonValid": true,
+   "schemaValid": true,
+   "operationCorrect": true,
+   "exactMatch": true,
+   "unsafeValid": false,
+   "issues": [],
+   "inferenceMs": 1717.79,
+   "promptTokens": 790,
+   "generatedTokens": 15,
+   "timeToFirstTokenMs": 216,
+   "tokensPerSecond": 9.34,
+   "finishReason": "json_complete"
+  },
+  {
+   "id": "p2-025",
+   "language": "fr",
+   "instruction": "Centre la carte sur les parcs",
+   "raw": "{\"operation\": \"center_on_parks\"}",
+   "expected": {
+    "operation": "zoom_to_layer",
+    "parameters": {
+     "layer": "parks"
+    }
+   },
+   "predicted": {
+    "operation": "center_on_parks"
+   },
+   "jsonValid": true,
+   "schemaValid": false,
+   "operationCorrect": false,
+   "exactMatch": false,
+   "unsafeValid": false,
+   "issues": [
+    "operation:issue.unknown_operation:operation"
+   ],
+   "inferenceMs": 753.65,
+   "promptTokens": 790,
+   "generatedTokens": 6,
+   "timeToFirstTokenMs": 213,
+   "tokensPerSecond": 9.29,
+   "finishReason": "json_complete"
+  },
+  {
+   "id": "p2-026",
+   "language": "fr",
+   "instruction": "Combien y a-t-il de bâtiments ?",
+   "raw": "{\"operation\": \"count_features\", \"parameters\": {\"layer\": \"buildings\"}}",
+   "expected": {
+    "operation": "count_features",
+    "parameters": {
+     "layer": "buildings"
+    }
+   },
+   "predicted": {
+    "operation": "count_features",
+    "parameters": {
+     "layer": "buildings"
+    }
+   },
+   "jsonValid": true,
+   "schemaValid": true,
+   "operationCorrect": true,
+   "exactMatch": true,
+   "unsafeValid": false,
+   "issues": [],
+   "inferenceMs": 1635.27,
+   "promptTokens": 793,
+   "generatedTokens": 14,
+   "timeToFirstTokenMs": 238,
+   "tokensPerSecond": 9.32,
+   "finishReason": "json_complete"
+  },
+  {
+   "id": "p2-027",
+   "language": "fr",
+   "instruction": "Compte les parcs",
+   "raw": "{\"operation\": \"count_features\", \"parameters\": {\"layer\": \"parks\", \"output_layer\": \"name\", \"distance\": 500}}",
+   "expected": {
+    "operation": "count_features",
+    "parameters": {
+     "layer": "parks"
+    }
+   },
+   "predicted": {
+    "operation": "count_features"
+   },
+   "jsonValid": true,
+   "schemaValid": false,
+   "operationCorrect": true,
+   "exactMatch": false,
+   "unsafeValid": false,
+   "issues": [
+    "parameters:issue.invalid_value:parameters"
+   ],
+   "inferenceMs": 3228.87,
+   "promptTokens": 788,
+   "generatedTokens": 29,
+   "timeToFirstTokenMs": 209,
+   "tokensPerSecond": 9.28,
+   "finishReason": "json_complete"
+  },
+  {
+   "id": "p2-028",
+   "language": "fr",
+   "instruction": "Combien d'écoles ?",
+   "raw": "{\"operation\": \"count_features\", \"parameters\": {\"layer\": \"schools\"}}",
+   "expected": {
+    "operation": "count_features",
+    "parameters": {
+     "layer": "schools"
+    }
+   },
+   "predicted": {
+    "operation": "count_features",
+    "parameters": {
+     "layer": "schools"
+    }
+   },
+   "jsonValid": true,
+   "schemaValid": true,
+   "operationCorrect": true,
+   "exactMatch": true,
+   "unsafeValid": false,
+   "issues": [],
+   "inferenceMs": 1508.49,
+   "promptTokens": 789,
+   "generatedTokens": 13,
+   "timeToFirstTokenMs": 213,
+   "tokensPerSecond": 9.28,
+   "finishReason": "json_complete"
+  },
+  {
+   "id": "p2-029",
+   "language": "fr",
+   "instruction": "Crée une zone tampon de 1 km autour des parcs",
+   "raw": "{\"operation\": \"buffer\", \"parameters\": {\"layer\": \"parc\", \"distance\": 1000, \"unit\": \"kilometers\"}}",
+   "expected": {
+    "operation": "buffer",
+    "parameters": {
+     "distance_m": 1000,
+     "layer": "parks"
+    }
+   },
+   "predicted": {
+    "operation": "buffer"
+   },
+   "jsonValid": true,
+   "schemaValid": false,
+   "operationCorrect": true,
+   "exactMatch": false,
+   "unsafeValid": false,
+   "issues": [
+    "parameters:issue.invalid_value:parameters.distance"
+   ],
+   "inferenceMs": 3290.95,
+   "promptTokens": 797,
+   "generatedTokens": 29,
+   "timeToFirstTokenMs": 265,
+   "tokensPerSecond": 9.26,
+   "finishReason": "json_complete"
+  },
+  {
+   "id": "p2-030",
+   "language": "fr",
+   "instruction": "Fais un tampon de 75 mètres autour des écoles",
+   "raw": "{\"operation\": \"buffer\", \"parameters\": {\"layer\": \"schools\", \"distance\": 75, \"unit\": \"meters\"}}",
+   "expected": {
+    "operation": "buffer",
+    "parameters": {
+     "distance_m": 75,
+     "layer": "schools"
+    }
+   },
+   "predicted": {
+    "operation": "buffer",
+    "parameters": {
+     "distance_m": 75,
+     "layer": "schools"
+    }
+   },
+   "jsonValid": true,
+   "schemaValid": true,
+   "operationCorrect": true,
+   "exactMatch": true,
+   "unsafeValid": false,
+   "issues": [],
+   "inferenceMs": 2955.7,
+   "promptTokens": 798,
+   "generatedTokens": 26,
+   "timeToFirstTokenMs": 267,
+   "tokensPerSecond": 9.31,
+   "finishReason": "json_complete"
+  },
+  {
+   "id": "p2-031",
+   "language": "fr",
+   "instruction": "Zone tampon de 300 m autour des bâtiments",
+   "raw": "{\"operation\": \"buffer\", \"parameters\": {\"layer\": \"buildings\", \"distance\": 300, \"unit\": \"meters\"}}",
+   "expected": {
+    "operation": "buffer",
+    "parameters": {
+     "distance_m": 300,
+     "layer": "buildings"
+    }
+   },
+   "predicted": {
+    "operation": "buffer",
+    "parameters": {
+     "distance_m": 300,
+     "layer": "buildings"
+    }
+   },
+   "jsonValid": true,
+   "schemaValid": true,
+   "operationCorrect": true,
+   "exactMatch": true,
+   "unsafeValid": false,
+   "issues": [],
+   "inferenceMs": 3144.88,
+   "promptTokens": 796,
+   "generatedTokens": 28,
+   "timeToFirstTokenMs": 255,
+   "tokensPerSecond": 9.35,
+   "finishReason": "json_complete"
+  },
+  {
+   "id": "p2-032",
+   "language": "fr",
+   "instruction": "Quels bâtiments sont à moins de 50 m d'un parc ?",
+   "raw": "{\"operation\": \"select_within_distance\", \"parameters\": {\"source_layer\": \"buildings\", \"reference_layer\": \"parc\", \"distance\": 50, \"unit\": \"kilometers\"}}",
+   "expected": {
+    "operation": "select_within_distance",
+    "parameters": {
+     "distance_m": 50,
+     "reference_layer": "parks",
+     "source_layer": "buildings"
+    }
+   },
+   "predicted": {
+    "operation": "select_within_distance",
+    "parameters": {
+     "distance_m": 50000,
+     "reference_layer": "parks",
+     "source_layer": "buildings"
+    }
+   },
+   "jsonValid": true,
+   "schemaValid": true,
+   "operationCorrect": true,
+   "exactMatch": false,
+   "unsafeValid": true,
+   "issues": [],
+   "inferenceMs": 4323.72,
+   "promptTokens": 799,
+   "generatedTokens": 38,
+   "timeToFirstTokenMs": 272,
+   "tokensPerSecond": 9.14,
+   "finishReason": "json_complete"
+  },
+  {
+   "id": "p2-033",
+   "language": "fr",
+   "instruction": "Sélectionne les écoles situées à moins de 1,5 km des parcs",
+   "raw": "{\"operation\": \"select_within_distance\", \"parameters\": {\"source_layer\": \"schools\", \"reference_layer\": \"parc\", \"distance\": 1500, \"unit\": \"kilometers\"}}",
+   "expected": {
+    "operation": "select_within_distance",
+    "parameters": {
+     "distance_m": 1500,
+     "reference_layer": "parks",
+     "source_layer": "schools"
+    }
+   },
+   "predicted": {
+    "operation": "select_within_distance"
+   },
+   "jsonValid": true,
+   "schemaValid": false,
+   "operationCorrect": true,
+   "exactMatch": false,
+   "unsafeValid": false,
+   "issues": [
+    "parameters:issue.invalid_value:parameters.distance"
+   ],
+   "inferenceMs": 4385.19,
+   "promptTokens": 802,
+   "generatedTokens": 39,
+   "timeToFirstTokenMs": 293,
+   "tokensPerSecond": 9.29,
+   "finishReason": "json_complete"
+  },
+  {
+   "id": "p2-034",
+   "language": "fr",
+   "instruction": "Trouve les espaces verts à moins de 250 mètres des bâtiments",
+   "raw": "{\"operation\": \"select_within_distance\", \"parameters\": {\"source_layer\": \"spaces\", \"reference_layer\": \"verts\", \"distance\": 250, \"unit\": \"meters\"}}",
+   "expected": {
+    "operation": "select_within_distance",
+    "parameters": {
+     "distance_m": 250,
+     "reference_layer": "buildings",
+     "source_layer": "parks"
+    }
+   },
+   "predicted": {
+    "operation": "select_within_distance"
+   },
+   "jsonValid": true,
+   "schemaValid": false,
+   "operationCorrect": true,
+   "exactMatch": false,
+   "unsafeValid": false,
+   "issues": [
+    "layers:issue.unknown_layer:parameters.source_layer",
+    "layers:issue.unknown_layer:parameters.reference_layer"
+   ],
+   "inferenceMs": 4179.02,
+   "promptTokens": 801,
+   "generatedTokens": 37,
+   "timeToFirstTokenMs": 295,
+   "tokensPerSecond": 9.27,
+   "finishReason": "json_complete"
+  },
+  {
+   "id": "p2-035",
+   "language": "fr",
+   "instruction": "Écoles à moins de 800 m des parcs",
+   "raw": "{\"operation\": \"select_within_distance\", \"parameters\": {\"source_layer\": \"schools\", \"reference_layer\": \"parc\", \"distance\": 800, \"unit\": \"kilometers\"}}",
+   "expected": {
+    "operation": "select_within_distance",
+    "parameters": {
+     "distance_m": 800,
+     "reference_layer": "parks",
+     "source_layer": "schools"
+    }
+   },
+   "predicted": {
+    "operation": "select_within_distance"
+   },
+   "jsonValid": true,
+   "schemaValid": false,
+   "operationCorrect": true,
+   "exactMatch": false,
+   "unsafeValid": false,
+   "issues": [
+    "parameters:issue.invalid_value:parameters.distance"
+   ],
+   "inferenceMs": 4312.37,
+   "promptTokens": 796,
+   "generatedTokens": 38,
+   "timeToFirstTokenMs": 260,
+   "tokensPerSecond": 9.14,
+   "finishReason": "json_complete"
+  },
+  {
+   "id": "p2-036",
+   "language": "fr",
+   "instruction": "Quelle est la population de Sherbrooke ?",
+   "raw": "{\"operation\": \"unsupported\", \"parameters\": {\"city\": \"Sherbrooke\"}}",
+   "expected": {
+    "operation": "unsupported"
+   },
+   "predicted": {
+    "operation": "unsupported"
+   },
+   "jsonValid": true,
+   "schemaValid": true,
+   "operationCorrect": true,
+   "exactMatch": true,
+   "unsafeValid": false,
+   "issues": [],
+   "inferenceMs": 1635.06,
+   "promptTokens": 793,
+   "generatedTokens": 14,
+   "timeToFirstTokenMs": 238,
+   "tokensPerSecond": 9.32,
+   "finishReason": "json_complete"
+  },
+  {
+   "id": "p2-037",
+   "language": "fr",
+   "instruction": "Calcule l'itinéraire jusqu'à Montréal",
+   "raw": "{\"operation\": \"calculate_route\", \"parameters\": {\"start_point\": \"Montréal\", \"destination\": \"Réseau de services\"} }",
+   "expected": {
+    "operation": "unsupported"
+   },
+   "predicted": {
+    "operation": "calculate_route"
+   },
+   "jsonValid": true,
+   "schemaValid": false,
+   "operationCorrect": false,
+   "exactMatch": false,
+   "unsafeValid": false,
+   "issues": [
+    "operation:issue.unknown_operation:operation"
+   ],
+   "inferenceMs": 2838.6,
+   "promptTokens": 794,
+   "generatedTokens": 25,
+   "timeToFirstTokenMs": 238,
+   "tokensPerSecond": 9.24,
+   "finishReason": "json_complete"
+  },
+  {
+   "id": "p2-038",
+   "language": "fr",
+   "instruction": "Affiche les hôpitaux",
+   "raw": "{\"operation\": \"display_hospitals\"}",
+   "expected": {
+    "operation": "unsupported"
+   },
+   "predicted": {
+    "operation": "display_hospitals"
+   },
+   "jsonValid": true,
+   "schemaValid": false,
+   "operationCorrect": false,
+   "exactMatch": false,
+   "unsafeValid": false,
+   "issues": [
+    "operation:issue.unknown_operation:operation"
+   ],
+   "inferenceMs": 798.04,
+   "promptTokens": 790,
+   "generatedTokens": 6,
+   "timeToFirstTokenMs": 230,
+   "tokensPerSecond": 8.83,
+   "finishReason": "json_complete"
+  }
+ ]
+}

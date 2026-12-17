@@ -1,0 +1,35 @@
+{
+  "name": "geollm-browser",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Natural-language GIS in the browser: a small language model translates instructions into validated JSON commands executed by deterministic spatial tools.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test --project=chromium",
+    "data:fetch": "node scripts/fetch-osm-data.mjs",
+    "eval:models": "tsx scripts/eval-models.ts"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "@turf/turf": "^7.4.0",
+    "ol": "^10.11.0",
+    "onnxruntime-web": "1.31.0-dev.20260914-8d85527a0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/geojson": "^7946.0.16",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

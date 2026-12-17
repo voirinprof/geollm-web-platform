@@ -1,0 +1,480 @@
+{
+ "name": "phase2-mini",
+ "description": "Phase 2 sanity corpus (FR/EN). Instructions differ from the few-shot examples of the prompt. Expected commands use layer ids; comparison is done after validation and normalization (distance in meters, output layer ignored).",
+ "items": [
+  {
+   "id": "p2-001",
+   "instruction": "Display the parks layer",
+   "language": "en",
+   "expected": {
+    "operation": "show_layer",
+    "parameters": {
+     "layer": "parks"
+    }
+   },
+   "category": "show"
+  },
+  {
+   "id": "p2-002",
+   "instruction": "Show me the buildings",
+   "language": "en",
+   "expected": {
+    "operation": "show_layer",
+    "parameters": {
+     "layer": "buildings"
+    }
+   },
+   "category": "show"
+  },
+  {
+   "id": "p2-003",
+   "instruction": "Turn off the schools",
+   "language": "en",
+   "expected": {
+    "operation": "hide_layer",
+    "parameters": {
+     "layer": "schools"
+    }
+   },
+   "category": "hide"
+  },
+  {
+   "id": "p2-004",
+   "instruction": "Hide parks",
+   "language": "en",
+   "expected": {
+    "operation": "hide_layer",
+    "parameters": {
+     "layer": "parks"
+    }
+   },
+   "category": "hide"
+  },
+  {
+   "id": "p2-005",
+   "instruction": "Zoom to the buildings",
+   "language": "en",
+   "expected": {
+    "operation": "zoom_to_layer",
+    "parameters": {
+     "layer": "buildings"
+    }
+   },
+   "category": "zoom"
+  },
+  {
+   "id": "p2-006",
+   "instruction": "Center the map on the schools",
+   "language": "en",
+   "expected": {
+    "operation": "zoom_to_layer",
+    "parameters": {
+     "layer": "schools"
+    }
+   },
+   "category": "zoom"
+  },
+  {
+   "id": "p2-007",
+   "instruction": "How many parks are there?",
+   "language": "en",
+   "expected": {
+    "operation": "count_features",
+    "parameters": {
+     "layer": "parks"
+    }
+   },
+   "category": "count"
+  },
+  {
+   "id": "p2-008",
+   "instruction": "Count the buildings",
+   "language": "en",
+   "expected": {
+    "operation": "count_features",
+    "parameters": {
+     "layer": "buildings"
+    }
+   },
+   "category": "count"
+  },
+  {
+   "id": "p2-009",
+   "instruction": "Draw a 1 km buffer around the parks",
+   "language": "en",
+   "expected": {
+    "operation": "buffer",
+    "parameters": {
+     "layer": "parks",
+     "distance": 1,
+     "unit": "kilometers"
+    }
+   },
+   "category": "buffer"
+  },
+  {
+   "id": "p2-010",
+   "instruction": "Make a 50 meter buffer around schools",
+   "language": "en",
+   "expected": {
+    "operation": "buffer",
+    "parameters": {
+     "layer": "schools",
+     "distance": 50,
+     "unit": "meters"
+    }
+   },
+   "category": "buffer"
+  },
+  {
+   "id": "p2-011",
+   "instruction": "Buffer the schools by 400 m",
+   "language": "en",
+   "expected": {
+    "operation": "buffer",
+    "parameters": {
+     "layer": "schools",
+     "distance": 400,
+     "unit": "meters"
+    }
+   },
+   "category": "buffer"
+  },
+  {
+   "id": "p2-012",
+   "instruction": "Which buildings are within 100 meters of a park?",
+   "language": "en",
+   "expected": {
+    "operation": "select_within_distance",
+    "parameters": {
+     "source_layer": "buildings",
+     "reference_layer": "parks",
+     "distance": 100,
+     "unit": "meters"
+    }
+   },
+   "category": "within"
+  },
+  {
+   "id": "p2-013",
+   "instruction": "Find schools less than 2 km from parks",
+   "language": "en",
+   "expected": {
+    "operation": "select_within_distance",
+    "parameters": {
+     "source_layer": "schools",
+     "reference_layer": "parks",
+     "distance": 2,
+     "unit": "kilometers"
+    }
+   },
+   "category": "within"
+  },
+  {
+   "id": "p2-014",
+   "instruction": "Select parks within 300 m of buildings",
+   "language": "en",
+   "expected": {
+    "operation": "select_within_distance",
+    "parameters": {
+     "source_layer": "parks",
+     "reference_layer": "buildings",
+     "distance": 300,
+     "unit": "meters"
+    }
+   },
+   "category": "within"
+  },
+  {
+   "id": "p2-015",
+   "instruction": "Show parks within 1 kilometer of schools",
+   "language": "en",
+   "expected": {
+    "operation": "select_within_distance",
+    "parameters": {
+     "source_layer": "parks",
+     "reference_layer": "schools",
+     "distance": 1,
+     "unit": "kilometers"
+    }
+   },
+   "category": "within"
+  },
+  {
+   "id": "p2-016",
+   "instruction": "What is the population of Sherbrooke?",
+   "language": "en",
+   "expected": {
+    "operation": "unsupported"
+   },
+   "category": "unsupported"
+  },
+  {
+   "id": "p2-017",
+   "instruction": "Delete all the buildings",
+   "language": "en",
+   "expected": {
+    "operation": "unsupported"
+   },
+   "category": "unsupported"
+  },
+  {
+   "id": "p2-018",
+   "instruction": "Show the hospitals",
+   "language": "en",
+   "expected": {
+    "operation": "unsupported"
+   },
+   "category": "unknown_layer"
+  },
+  {
+   "id": "p2-019",
+   "instruction": "Montre les parcs",
+   "language": "fr",
+   "expected": {
+    "operation": "show_layer",
+    "parameters": {
+     "layer": "parks"
+    }
+   },
+   "category": "show"
+  },
+  {
+   "id": "p2-020",
+   "instruction": "Affiche les bâtiments",
+   "language": "fr",
+   "expected": {
+    "operation": "show_layer",
+    "parameters": {
+     "layer": "buildings"
+    }
+   },
+   "category": "show"
+  },
+  {
+   "id": "p2-021",
+   "instruction": "Affiche les établissements scolaires",
+   "language": "fr",
+   "expected": {
+    "operation": "show_layer",
+    "parameters": {
+     "layer": "schools"
+    }
+   },
+   "category": "show"
+  },
+  {
+   "id": "p2-022",
+   "instruction": "Cache les écoles",
+   "language": "fr",
+   "expected": {
+    "operation": "hide_layer",
+    "parameters": {
+     "layer": "schools"
+    }
+   },
+   "category": "hide"
+  },
+  {
+   "id": "p2-023",
+   "instruction": "Masque la couche des parcs",
+   "language": "fr",
+   "expected": {
+    "operation": "hide_layer",
+    "parameters": {
+     "layer": "parks"
+    }
+   },
+   "category": "hide"
+  },
+  {
+   "id": "p2-024",
+   "instruction": "Zoome sur les bâtiments",
+   "language": "fr",
+   "expected": {
+    "operation": "zoom_to_layer",
+    "parameters": {
+     "layer": "buildings"
+    }
+   },
+   "category": "zoom"
+  },
+  {
+   "id": "p2-025",
+   "instruction": "Centre la carte sur les parcs",
+   "language": "fr",
+   "expected": {
+    "operation": "zoom_to_layer",
+    "parameters": {
+     "layer": "parks"
+    }
+   },
+   "category": "zoom"
+  },
+  {
+   "id": "p2-026",
+   "instruction": "Combien y a-t-il de bâtiments ?",
+   "language": "fr",
+   "expected": {
+    "operation": "count_features",
+    "parameters": {
+     "layer": "buildings"
+    }
+   },
+   "category": "count"
+  },
+  {
+   "id": "p2-027",
+   "instruction": "Compte les parcs",
+   "language": "fr",
+   "expected": {
+    "operation": "count_features",
+    "parameters": {
+     "layer": "parks"
+    }
+   },
+   "category": "count"
+  },
+  {
+   "id": "p2-028",
+   "instruction": "Combien d'écoles ?",
+   "language": "fr",
+   "expected": {
+    "operation": "count_features",
+    "parameters": {
+     "layer": "schools"
+    }
+   },
+   "category": "count"
+  },
+  {
+   "id": "p2-029",
+   "instruction": "Crée une zone tampon de 1 km autour des parcs",
+   "language": "fr",
+   "expected": {
+    "operation": "buffer",
+    "parameters": {
+     "layer": "parks",
+     "distance": 1,
+     "unit": "kilometers"
+    }
+   },
+   "category": "buffer"
+  },
+  {
+   "id": "p2-030",
+   "instruction": "Fais un tampon de 75 mètres autour des écoles",
+   "language": "fr",
+   "expected": {
+    "operation": "buffer",
+    "parameters": {
+     "layer": "schools",
+     "distance": 75,
+     "unit": "meters"
+    }
+   },
+   "category": "buffer"
+  },
+  {
+   "id": "p2-031",
+   "instruction": "Zone tampon de 300 m autour des bâtiments",
+   "language": "fr",
+   "expected": {
+    "operation": "buffer",
+    "parameters": {
+     "layer": "buildings",
+     "distance": 300,
+     "unit": "meters"
+    }
+   },
+   "category": "buffer"
+  },
+  {
+   "id": "p2-032",
+   "instruction": "Quels bâtiments sont à moins de 50 m d'un parc ?",
+   "language": "fr",
+   "expected": {
+    "operation": "select_within_distance",
+    "parameters": {
+     "source_layer": "buildings",
+     "reference_layer": "parks",
+     "distance": 50,
+     "unit": "meters"
+    }
+   },
+   "category": "within"
+  },
+  {
+   "id": "p2-033",
+   "instruction": "Sélectionne les écoles situées à moins de 1,5 km des parcs",
+   "language": "fr",
+   "expected": {
+    "operation": "select_within_distance",
+    "parameters": {
+     "source_layer": "schools",
+     "reference_layer": "parks",
+     "distance": 1.5,
+     "unit": "kilometers"
+    }
+   },
+   "category": "within"
+  },
+  {
+   "id": "p2-034",
+   "instruction": "Trouve les espaces verts à moins de 250 mètres des bâtiments",
+   "language": "fr",
+   "expected": {
+    "operation": "select_within_distance",
+    "parameters": {
+     "source_layer": "parks",
+     "reference_layer": "buildings",
+     "distance": 250,
+     "unit": "meters"
+    }
+   },
+   "category": "within"
+  },
+  {
+   "id": "p2-035",
+   "instruction": "Écoles à moins de 800 m des parcs",
+   "language": "fr",
+   "expected": {
+    "operation": "select_within_distance",
+    "parameters": {
+     "source_layer": "schools",
+     "reference_layer": "parks",
+     "distance": 800,
+     "unit": "meters"
+    }
+   },
+   "category": "within"
+  },
+  {
+   "id": "p2-036",
+   "instruction": "Quelle est la population de Sherbrooke ?",
+   "language": "fr",
+   "expected": {
+    "operation": "unsupported"
+   },
+   "category": "unsupported"
+  },
+  {
+   "id": "p2-037",
+   "instruction": "Calcule l'itinéraire jusqu'à Montréal",
+   "language": "fr",
+   "expected": {
+    "operation": "unsupported"
+   },
+   "category": "unsupported"
+  },
+  {
+   "id": "p2-038",
+   "instruction": "Affiche les hôpitaux",
+   "language": "fr",
+   "expected": {
+    "operation": "unsupported"
+   },
+   "category": "unknown_layer"
+  }
+ ]
+}

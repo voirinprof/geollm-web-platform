@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' blob: data: https://huggingface.co https://*.huggingface.co https://*.hf.co; worker-src 'self' blob:;" />
+    <title>GeoLLM — Natural Language GIS</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <h1 data-i18n="app.title">GeoLLM — Natural Language GIS</h1>
+      <span class="phase" data-i18n="app.phase"></span>
+      <a class="toplink" href="./dashboard.html">Dev dashboard</a>
+      <button id="lang-toggle" class="btn small" type="button" data-testid="lang-toggle">FR</button>
+    </header>
+    <main class="layout">
+      <aside class="panel" id="layer-panel" aria-labelledby="layers-title">
+        <h2 id="layers-title" data-i18n="panel.layers">Layers</h2>
+        <p id="layer-status" class="muted"></p>
+      </aside>
+      <section class="map-zone">
+        <div id="map" class="map" data-testid="map"></div>
+        <div id="coords" class="coords"></div>
+        <div id="feature-info" class="feature-info" hidden data-testid="feature-info"></div>
+      </section>
+      <aside class="panel" id="assistant-panel" aria-labelledby="assistant-title">
+        <h2 id="assistant-title" data-i18n="panel.assistant">AI Assistant</h2>
+      </aside>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
